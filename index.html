@@ -42,7 +42,6 @@
   </div>
 
   <script>
-    // 1. Edite aqui os produtos e preços da sua loja
     const produtos = [
       { id: 1, nome: "Portátil Lenovo Core i5", desc: "8GB RAM, SSD 256GB, Ecrã 15.6\"", preco: 24500, icone: "💻" },
       { id: 2, nome: "Rato Sem Fios Logitech", desc: "Ergonómico, pilha de longa duração", preco: 1200, icone: "🖱️" },
@@ -52,26 +51,25 @@
       { id: 6, nome: "Cabo HDMI 2.0 (3 Metros)", desc: "Suporte 4K Ultra HD reforçado", preco: 650, icone: "🔌" }
     ];
 
-    // 2. Número de WhatsApp da loja
     const telefoneLoja = "258840478351";
 
     let carrinho = [];
 
     function renderizarProdutos() {
       const container = document.getElementById("lista-produtos");
-      container.innerHTML = produtos.map(p => `
-        <div class="card">
-          <div>
-            <div class="img-box">${p.icone}</div>
-            <h3>${p.nome}</h3>
-            <p>${p.desc}</p>
-          </div>
-          <div>
-            <div class="price">${p.preco.toLocaleString('pt-MZ')} MT</div>
-            <button onclick="adicionar(${p.id})" style="width:100%">+ Adicionar</button>
-          </div>
-        </div>
-      `).join("");
+      container.innerHTML = produtos.map(p => 
+        '<div class="card">' +
+          '<div>' +
+            '<div class="img-box">' + p.icone + '</div>' +
+            '<h3>' + p.nome + '</h3>' +
+            '<p>' + p.desc + '</p>' +
+          '</div>' +
+          '<div>' +
+            '<div class="price">' + p.preco.toLocaleString('pt-MZ') + ' MT</div>' +
+            '<button onclick="adicionar(' + p.id + ')" style="width:100%">+ Adicionar</button>' +
+          '</div>' +
+        '</div>'
+      ).join("");
     }
 
     function adicionar(id) {
@@ -82,8 +80,9 @@
 
     function atualizarCarrinho() {
       const total = carrinho.reduce((soma, item) => soma + item.preco, 0);
-      document.getElementById("qtd-itens").innerText = `${carrinho.length} ${carrinho.length === 1 ? 'item' : 'itens'}`;
-      document.getElementById("total-valor").innerText = `${total.toLocaleString('pt-MZ')} MT`;
+      const textoItens = carrinho.length === 1 ? "1 item" : carrinho.length + " itens";
+      document.getElementById("qtd-itens").innerText = textoItens;
+      document.getElementById("total-valor").innerText = total.toLocaleString('pt-MZ') + " MT";
     }
 
     function finalizarWhatsApp() {
@@ -91,10 +90,10 @@
         alert("Adicione pelo menos um produto ao carrinho primeiro!");
         return;
       }
-      const listaTexto = carrinho.map(i => `- ${i.nome} (${i.preco} MT)`).join("\n");
+      const listaTexto = carrinho.map(i => "- " + i.nome + " (" + i.preco + " MT)").join("\n");
       const total = carrinho.reduce((soma, item) => soma + item.preco, 0);
-      const mensagem = `Olá! Gostaria de encomendar os seguintes produtos:\n\n${listaTexto}\n\n*Total: ${total.toLocaleString('pt-MZ')} MT*`;
-      const url = `https://wa.me{telefoneLoja}?text=${encodeURIComponent(mensagem)}`;
+      const mensagem = "Olá! Gostaria de encomendar os seguintes produtos:\n\n" + listaTexto + "\n\n*Total: " + total.toLocaleString('pt-MZ') + " MT*";
+      const url = "https://whatsapp.com" + telefoneLoja + "&text=" + encodeURIComponent(mensagem);
       window.open(url, "_blank");
     }
 
