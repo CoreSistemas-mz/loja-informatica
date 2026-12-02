@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNampula | Loja de Informática</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f3f4f6; color: #1f2937; padding-bottom: 80px; }
+    header { background: #111827; color: #fff; padding: 20px; text-align: center; }
+    header p { color: #9ca3af; font-size: 0.9rem; margin-top: 5px; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+    .img-box { height: 140px; background: #e5e7eb; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { font-size: 0.85rem; color: #6b7280; margin-bottom: 12px; }
+    .price { font-weight: bold; font-size: 1.1rem; color: #059669; margin-bottom: 12px; }
+    button { background: #2563eb; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #1d4ed8; }
+    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .btn-whats { background: #10b981; }
+    .btn-whats:hover { background: #059669; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TechNampula Store</h1>
+    <p>Equipamentos e acessórios de informática com entrega rápida</p>
+  </header>
+
+  <div class="container">
+    <div class="grid" id="lista-produtos"></div>
+  </div>
+
+  <div class="cart-bar">
+    <div>
+      <strong id="qtd-itens">0 itens</strong> | Total: <strong id="total-valor">0 MT</strong>
+    </div>
+    <button class="btn-whats" onclick="finalizarWhatsApp()">Pedir no WhatsApp</button>
+  </div>
+
+  <script>
+    // 1. Edite aqui os produtos e preços da sua loja
+    const produtos = [
+      { id: 1, nome: "Portátil Lenovo Core i5", desc: "8GB RAM, SSD 256GB, Ecrã 15.6\"", preco: 24500, icone: "💻" },
+      { id: 2, nome: "Rato Sem Fios Logitech", desc: "Ergonómico, pilha de longa duração", preco: 1200, icone: "🖱️" },
+      { id: 3, nome: "Teclado Mecânico RGB", desc: "Layout PT, switches silenciosos", preco: 3500, icone: "⌨️" },
+      { id: 4, nome: "Disco Externo 1TB USB 3.0", desc: "Alta velocidade para backups", preco: 4200, icone: "💾" },
+      { id: 5, nome: "Auscultadores com Microfone", desc: "Ideal para reuniões e jogos", preco: 1850, icone: "🎧" },
+      { id: 6, nome: "Cabo HDMI 2.0 (3 Metros)", desc: "Suporte 4K Ultra HD reforçado", preco: 650, icone: "🔌" }
+    ];
+
+    // 2. Coloque aqui o seu número de WhatsApp (com código do país, sem +)
+    const telefoneLoja = "258840000000";
+
+    let carrinho = [];
+
+    function renderizarProdutos() {
+      const container = document.getElementById("lista-produtos");
+      container.innerHTML = produtos.map(p => `
+        <div class="card">
+          <div>
+            <div class="img-box">${p.icone}</div>
+            <h3>${p.nome}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div>
+            <div class="price">${p.preco.toLocaleString('pt-MZ')} MT</div>
+            <button onclick="adicionar(${p.id})" style="width:100%">+ Adicionar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function adicionar(id) {
+      const item = produtos.find(p => p.id === id);
+      carrinho.push(item);
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const total = carrinho.reduce((soma, item) => soma + item.preco, 0);
+      document.getElementById("qtd-itens").innerText = `${carrinho.length} ${carrinho.length === 1 ? 'item' : 'itens'}`;
+      document.getElementById("total-valor").innerText = `${total.toLocaleString('pt-MZ')} MT`;
+    }
+
+    function finalizarWhatsApp() {
+      if (carrinho.length === 0) {
+        alert("Adicione pelo menos um produto ao carrinho primeiro!");
+        return;
+      }
+      const listaTexto = carrinho.map(i => `- ${i.nome} (${i.preco} MT)`).join("\n");
+      const total = carrinho.reduce((soma, item) => soma + item.preco, 0);
+      const mensagem = `Olá! Gostaria de encomendar os seguintes produtos:\n\n${listaTexto}\n\n*Total: ${total.toLocaleString('pt-MZ')} MT*`;
+      const url = `https://wa.me{telefoneLoja}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    }
+
+    renderizarProdutos();
+  </script>
+</body>
+</html>
